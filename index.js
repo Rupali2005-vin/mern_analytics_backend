@@ -1,4 +1,9 @@
 
+const dns = require("dns");
+
+// DNS configuration
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 require("dotenv").config();
 
 const express = require("express");
@@ -25,6 +30,8 @@ app.use("/transactions", async (req, res, next) => {
         await connectDB();
         next();
     } catch (error) {
+        console.error("MongoDB connection failed:", error.message);
+
         res.status(500).json({
             success: false,
             message: "MongoDB connection failed",

@@ -12,4 +12,10 @@ router.get("/get", controller.get);
 // Get analytics
 router.get("/analytics", controller.analytics);
 
+// Delete transaction
+router.delete("/delete/:id", controller.delete);
+
+// Update transaction
+router.put("/update/:id", controller.update);
+
 module.exports = router;
